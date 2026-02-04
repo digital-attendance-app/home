@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Digital - Jasa Tirta 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #40e0d0 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(64, 224, 208, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(42, 82, 152, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            backdrop-filter: blur(25px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.05) 0%, rgba(64, 224, 208, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 50%, #40e0d0 100%);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.1) 0%, rgba(64, 224, 208, 0.1) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(30, 60, 114, 0.2);
+            padding: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .logo:hover::before {
+            left: 100%;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(30, 60, 114, 0.3);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            z-index: 1;
+            position: relative;
+        }
+
+        .logo:hover img {
+            transform: scale(1.1);
+        }
+
+        .company-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-name {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .company-subtitle {
+            color: #2a5298;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.9;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .header-decoration {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(64, 224, 208, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .header-decoration:nth-child(2) {
+            top: 50%;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(42, 82, 152, 0.1) 0%, transparent 70%);
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Primary Buttons Grid */
+        .primary-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .primary-button {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: none;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .button-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .button-icon img {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+        .primary-button:hover .button-icon {
+            transform: scale(1.1);
+        }
+
+        .icon-attendance { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+        .icon-wifi { background: linear-gradient(135deg, #2a5298, #40e0d0); }
+        .icon-safety { background: linear-gradient(135deg, #40e0d0, #1e3c72); }
+        .icon-evacuation { background: linear-gradient(135deg, #1e3c72, #40e0d0); }
+
+        .button-text {
+            color: #1e3c72;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Secondary Section */
+        .secondary-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .secondary-title {
+            color: #1e3c72;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .secondary-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #2a5298, #40e0d0);
+            border-radius: 2px;
+        }
+
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .secondary-button {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #40e0d0 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 0.8rem;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+            text-align: center;
+        }
+
+        .secondary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .secondary-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .secondary-button img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(30, 60, 114, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            color: #40e0d0;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .contact-icon {
+            width: 18px;
+            height: 18px;
+            
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(64, 224, 208, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .social-link img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-bottom {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem 1.5rem;
+                gap: 1rem;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+                padding: 6px;
+            }
+
+            .company-name {
+                font-size: 1.2rem;
+            }
+
+            .company-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .header-decoration {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .welcome-title {
+                font-size: 1.5rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.85rem;
+            }
+
+            .primary-section {
+                gap: 0.8rem;
+            }
+
+            .primary-button {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .button-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .button-icon img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .button-text {
+                font-size: 0.8rem;
+            }
+
+            .secondary-section {
+                padding: 1.2rem;
+            }
+
+            .secondary-grid {
+                gap: 0.6rem;
+            }
+
+            .secondary-button {
+                padding: 0.8rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .secondary-button img {
+                width: 16px;
+                height: 16px;
+            }
+
+            .footer {
+                padding: 1.5rem 1rem 1rem;
+            }
+
+            .contact-item {
+                font-size: 0.8rem;
+            }
+
+            .social-link {
+                width: 35px;
+                height: 35px;
+            }
+
+            .social-link img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 320px) {
+            .primary-button {
+                padding: 1rem 0.5rem;
+            }
+
+            .button-text {
+                font-size: 0.75rem;
+            }
+
+            .secondary-button {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-decoration"></div>
+        <div class="header-decoration"></div>
+        <div class="logo">
+            <img src="logo-jasa-tirta.png" alt="Jasa Tirta 1 Logo">
+        </div>
+        <div class="company-info">
+            <h1 class="company-name">Perum Jasa Tirta 1</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2 class="welcome-title">Selamat Datang</h2>
+            <p class="welcome-subtitle">Portal ini merupakan Pusat Informasi dan Daftar Hadir digital Sub Div. Pengelolaan Wilayah Sungai Bengawan Solo 2</p>
+        </section>
+
+        <!-- Primary Buttons Section (2x2 Grid) -->
+        <section class="primary-section">
+            <button class="primary-button loading" onclick="handleAttendance()" style="animation-delay: 0.1s">
+                <div class="button-icon icon-attendance">
+                    <img src="attendance-icon.png" alt="Daftar Hadir">
+                </div>
+                <span class="button-text">Daftar Hadir</span>
+            </button>
+            
+            <button class="primary-button loading" onclick="handleWifiInfo()" style="animation-delay: 0.2s">
+                <div class="button-icon icon-wifi">
+                    <img src="wifi-icon.png" alt="Informasi WiFi">
+                </div>
+                <span class="button-text">Informasi WiFi</span>
+            </button>
+            
+            <button class="primary-button loading" onclick="handleSafetyInduction()" style="animation-delay: 0.3s">
+                <div class="button-icon icon-safety">
+                    <img src="safety-icon.png" alt="Safety Induction">
+                </div>
+                <span class="button-text">Safety Induction</span>
+            </button>
+            
+            <button class="primary-button loading" onclick="handleEvacuation()" style="animation-delay: 0.4s">
+                <div class="button-icon icon-evacuation">
+                    <img src="evacuation-icon.png" alt="Jalur Evakuasi">
+                </div>
+                <span class="button-text">Jalur Evakuasi</span>
+            </button>
+        </section>
+
+        <!-- Secondary Section (2x2 Grid) -->
+        <section class="secondary-section loading" style="animation-delay: 0.5s">
+            <h2 class="secondary-title">Informasi Perusahaan</h2>
+            <div class="secondary-grid">
+                <button class="secondary-button" onclick="handleOfficialWeb()">
+                    <img src="web-icon.png" alt="Official Web">
+                    Official Web
+                </button>
+                <button class="secondary-button" onclick="handleVisiMisi()">
+                    <img src="vision-icon.png" alt="Visi Misi">
+                    Visi Misi
+                </button>
+                <button class="secondary-button" onclick="handleKebijakan()">
+                    <img src="policy-icon.png" alt="Kebijakan">
+                    Kebijakan
+                </button>
+                <button class="secondary-button" onclick="handleSertifikat()">
+                    <img src="certificate-icon.png" alt="Sertifikat ISO">
+                    Sertifikat ISO
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Kontak Bantuan Teknis</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <img src="whatsapp.svg" alt="Telepon" class="contact-icon">
+                    <a href="https://wa.me/6285888421865" target="_blank" style="color: white; text-decoration: none;">
+                    0858-8842-1865
+                </a>
+                </div>
+                <div class="contact-item">
+                    <img src="gmail.svg" alt="Email" class="contact-icon">
+                    <a href="mailto:fajardwima@gmail.com" target="_blank" style="color: white; text-decoration: none;">
+                    fajardwima@gmail.com
+                </a>
+                </div>
+                <div class="contact-item">
+                    <img src="telegram.svg" alt="Jam Kerja" class="contact-icon">
+                    <a href="https://t.me/Lockw0od" target="_blank" style="color: white; text-decoration: none;">
+                    @Lockw0od
+                </a>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <img src="facebook.svg" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/jtzen_madiun_jago/" class="social-link">
+                    <img src="instagram.svg" alt="Instagram">
+                </a>
+                <a href="https://x.com/JTzen_Madiun" class="social-link">
+                    <img src="twitter.svg" alt="Twitter">
+                </a>
+                <a href="https://www.youtube.com/@jasatirtaichannel" class="social-link">
+                    <img src="youtube.svg" alt="LinkedIn">
+                </a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jasa Tirta 1 | Bengawan Solo 2 | IT Support</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Button handlers
+        function handleAttendance() {
+            const button = event.target.closest('.primary-button');
+            if (button) {
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 150);
+            }
+            
+            const attendanceUrl = 'https://fajarainda.github.io/absensi/';
+            //const attendanceUrl = 'https://fajarainda.github.io/pengumuman_rapatmdn/';
+            console.log('Membuka:', attendanceUrl);
+            
+            const newWindow = window.open(attendanceUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                alert('Popup diblokir! Mengalihkan ke halaman daftar hadir...');
+                window.location.href = attendanceUrl;
+            }
+        }
+
+        function handleWifiInfo() {
+            const button = event.target.closest('.primary-button');
+            if (button) {
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 150);
+            }
+            
+            const wifiUrl = 'https://fajarainda.github.io/password_wifi/';
+            console.log('Membuka:', wifiUrl);
+            
+            const newWindow = window.open(wifiUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                alert('Popup diblokir! Mengalihkan ke halaman WiFi...');
+                window.location.href = wifiUrl;
+            }
+        }
+
+        function handleSafetyInduction() {
+            const button = event.target.closest('.primary-button');
+            if (button) {
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 150);
+            }
+            
+            const safetyUrl = 'https://drive.google.com/file/d/11Fa2QjmtUhamLnRE4AZp-nRhKGivzyYp/view?usp=sharing';
+            console.log('Membuka:', safetyUrl);
+            
+            const newWindow = window.open(safetyUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                alert('Popup diblokir! Mengalihkan ke halaman Safety Induction...');
+                window.location.href = safetyUrl;
+            }
+        }
+
+        function handleEvacuation() {
+            const button = event.target.closest('.primary-button');
+            if (button) {
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 150);
+            }
+            
+            const evacuationUrl = 'https://drive.google.com/file/d/1LIIYC7aIHPNN9QCkCvC2DAIQ4F9JmaAB/view?usp=sharing';
+            console.log('Membuka:', evacuationUrl);
+            
+            const newWindow = window.open(evacuationUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                alert('Popup diblokir! Mengalihkan ke halaman Jalur Evakuasi...');
+                window.location.href = evacuationUrl;
+            }
+        }
+
+        function handleOfficialWeb() {
+            const officialUrl = 'https://jasatirta1.co.id';
+            console.log('Membuka:', officialUrl);
+            
+            const newWindow = window.open(officialUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                window.location.href = officialUrl;
+            }
+        }
+
+        function handleVisiMisi() {
+            const visiUrl = 'https://drive.google.com/file/d/1rixZlY5BLpjcyPFVuxtVi6O1nUPUkW2c/view';
+            console.log('Membuka:', visiUrl);
+            
+            const newWindow = window.open(visiUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                window.location.href = visiUrl;
+            }
+        }
+
+        function handleKebijakan() {
+            const kebijakanUrl = 'https://drive.google.com/file/d/1TlHOKPWVO9Jz43utrT_LLgU9QWrDtilP/view';
+            console.log('Membuka:', kebijakanUrl);
+            
+            const newWindow = window.open(kebijakanUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                window.location.href = kebijakanUrl;
+            }
+        }
+
+        function handleSertifikat() {
+            const sertifikatUrl = 'https://drive.google.com/file/d/1xNaQVLTiMTLhSiD1b5vY73811-fUeO2n/view';
+            console.log('Membuka:', sertifikatUrl);
+            
+            const newWindow = window.open(sertifikatUrl, '_blank');
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                window.location.href = sertifikatUrl;
+            }
+        }
+
+        // Enhanced loading animation
+        document.addEventListener('DOMContentLoaded', function() {
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = button.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    button.style.position = 'relative';
+                    button.style.overflow = 'hidden';
+                    button.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
